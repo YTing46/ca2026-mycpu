@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "Q36141367",
+ "email": "q36141367@gs.ncku.edu.tw",
+ "head": "bec5c50f514c679db5e26bd51471596ee3578b37",
+ "base": "bc37d7342f9fdf1d748bfef2ff651647edf81bf1",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "4810831e8080a66fd9e13e79c3777cfc3c360b9b2f06be60501fe8fb2dac1de9",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+   "line": 213,
+   "exercise": "5.7",
+   "quote": "    pixel_lane := fbX(log2Ceil(PixelsPerWord) - 1, 0)",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line determines which of the eight 4-bit pixels inside a 32-bit framebuffer word should be selected by taking the lowest three bits of fbX. \nSince pixel_lane is a register, it is updated together with pixel_word when tick is true, and its new value matters in the next clock cycle. \nThe signal pixel_index reads it to extract the correct 4-bit pixel value."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 178,
+   "exercise": "5.2",
+   "quote": "  ar_kept := io.slave.ar.valid && !io.slave.ar.ready",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "When io.slave.ar.valid is true and io.slave.ar.ready is false, ar_kept becomes true in the next cycle, preserving the current master's read request until the handshake completes.\nIf ar_kept were always false, InterconnectSpec would fail because it checks that an earlier request from I remains stable even when the higher-priority D requests access in the next cycle. Without the lock, D could override I's pending request, changing the address before the handshake and violating the expected transfer order."
+  }
+ ],
+ "answered_at": "2026-12-26T22:53:34+0800"
+}
