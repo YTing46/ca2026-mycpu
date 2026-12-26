@@ -1,0 +1,33 @@
+{
+ "schema": 2,
+ "student": "Q36141367",
+ "email": "q36141367@gs.ncku.edu.tw",
+ "head": "f4c2ecbc624bf4cc8b40d661009ec00fe0cec66d",
+ "base": "6c01fdca37791eee40da65bb985f65ab3253eec9",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/Clint.scala",
+  "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala"
+ ],
+ "change_sha256": "641d73102d005bd9de1b54b0540989dd0787e5ae740062a15db6a655bf393895",
+ "questions": [
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CsrFile.scala",
+   "line": 265,
+   "exercise": "3.1",
+   "quote": "      CsrOp.Rw -> operand,",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "It uses operand as the new CSR value directly without any bitwise operation. It matters in the same cycle when the CSR instruction commits. io.csr.wdata reads this value."
+  },
+  {
+   "file": "3-csr-trap/src/main/scala/mycpu/csrtrap/CPU.scala",
+   "line": 157,
+   "exercise": "3.9",
+   "quote": "  execute.io.kill  := take_interrupt",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "When a timer interrupt occurs during an ongoing DIV instruction, active is true, csr.io.irq.valid is true, and wfi_waiting is false. Therefore, take_interrupt is true and execute.io.kill becomes true, cancelling the ongoing division.\nIf kill were always false, PreciseTrapSpec would fail because it checks that the interrupted division restarts after mret and takes the full DIV_LATENCY. Without cancellation, the division could complete too early and violate this timing requirement."
+  }
+ ],
+ "answered_at": "2026-12-26T21:33:19+0800"
+}
