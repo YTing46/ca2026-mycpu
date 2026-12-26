@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "Q36141367",
+ "email": "q36141367@gs.ncku.edu.tw",
+ "head": "e52af1524a064c6e0028558387ea277359421f31",
+ "base": "bec5c50f514c679db5e26bd51471596ee3578b37",
+ "upstream": "2fa9cfd9968dbf0dc6e327660d382062180373a6",
+ "files": [
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "5032eaba270d6ac86087362475783569f4f60eeb4d93b4cf4708f19b6820bdfd",
+ "questions": [
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 81,
+   "exercise": null,
+   "quote": "    srli    a1, a1, 31",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "In quiz_mk_j, the srli instruction reads a1 (x11) and writes the result back to a1. The preceding slli moves bit 20 of the original offset to bit 31, and srli extracts that bit. The following slli places it back at bit 31 for the JAL encoding. Since a1 is caller-saved, the routine may overwrite it without restoring it. It must preserve all callee-saved registers and return the encoded instruction in a0."
+  },
+  {
+   "file": "software/programs/quiz-sine/routines.S",
+   "line": 29,
+   "exercise": null,
+   "quote": "    srli    a1, a0, 11",
+   "prompt": "Which registers does this instruction read and write here, and which rule of the calling convention must the routine keep around it?",
+   "answer": "In quiz_fold, the srli instruction reads a0 (x10), logically shifts it right by 11 bits, and writes the result into a1 (x11). The following andi extracts the sign flag of the sine value. Both a0 and a1 are caller-saved registers, so the routine may modify them without restoring their original values. It must preserve callee-saved registers and return the folded angle in a0 and the sign flag in a1."
+  }
+ ],
+ "answered_at": "2026-12-26T23:02:31+0800"
+}
